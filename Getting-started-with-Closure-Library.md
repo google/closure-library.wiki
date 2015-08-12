@@ -17,7 +17,7 @@ The Closure Library modules include:
 
 ##Cool! Where do I start?
 
-To start, see the [Closure Library Documentation](https://developers.google.com/closure/library/docs/overview) , check the [[Frequently Asked Questions]], and look through the [[Closure Library Resources]].
+To start, see the [Closure Library Documentation](https://developers.google.com/closure/library/docs/overview) , check the [[Frequently Asked Questions]], and look through the [[Resources for Closure Library]].
 
 You should also [browse the source](https://github.com/google/closure-library/tree/master/closure/goog) -- each file, class, method, and function is documented.
 
