@@ -1,5 +1,48 @@
 [https://github.com/google/closure-library/wiki/Team-Meeting-notes](https://github.com/google/closure-library/wiki/Team-Meeting-notes)
 
+Agenda Aug 18:
+
+  * general policy on reviews for “corner cases”, old supported browsers
+  * bug bankruptcy?
+  * i18n updates?
+  * goog.ui roadmap
+
+Notes Aug 18
+
+  * Webkit + Edge + Modern FF should be the default code path
+  * Questions around which browsers we should still support
+     * Basically, anything that our customers still need (which unfortunately it still
+sometimes IE6)
+        * We can’t test on these easily… how feasible is it? Error reports in the wild
+are only signal. 
+     * GWS definitely still uses some low level libs for heirloom plus
+        * Can we audit what’s used? 
+  * Corner cases => closure’s value… TL;DR don’t be paralyzed by super obscure edge
+cases. 
+  * goog.ui => get a goog.ui owner to review external PRs/bugs
+     * do we need to spin goog.ui off into its own thing?
+        * does this fit into Closure the good parts split?
+        * bhaskar: I like idea of splitting off into own thing
+        * putting into its own repo sends a message => these are separate. 
+        *      * In general, people wonder what UI framework to use.
+        * Do we need to be advocating for people to use a particular one?
+        * We don’t really know which is best atm. Wiz => web components => Angular =>
+goog.ui?
+        * We, as Closure team, can maybe at least outline the trade offs between each.
+           * Create a doc to compare?
+  * Bug bankruptcy??
+     * Old bugs represent the state of things
+     * Internally: not as concerned about closing things
+     * Bug scrub session? 
+        * once a week have a dedicated time to triage/resolve bugs
+        * Use labels/hotlists for active/inactive bugs
+        * John: see what works for people
+     * Long bug list hard to reason about -> trying to decide what’s relevant what’s
+not
+
+
+
+
 Agenda Aug 4:
 
 * note taking and sharing them
