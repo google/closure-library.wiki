@@ -1,5 +1,75 @@
 [https://github.com/google/closure-library/wiki/Team-Meeting-notes](https://github.com/google/closure-library/wiki/Team-Meeting-notes)
 
+Agenda Sept 1:
+
+  * closure browser support policy
+  * use of goog.module for new closure classes
+  * ES6
+  * PR, bug scrubbing status
+  * i18n update.
+  * external testing infra
+     * (sauce labs, …)
+
+Notes Sept 1
+
+  * John Lenz sent out closure-support-policy document for internal review
+     * overview of Closure policy on what/how we do support.
+     * goal to formally state what people don't care about anymore.
+     * sent to select group + closure-team
+     * needs some polish and incorporation of feedback,
+     * then publish, external version sans internal things.
+     * Joel: even think it's a bit lenient.
+        * if web search says we need IE6, we need ie6.
+     * Andy:
+        * web search  probably not going to get off IE6 any time soon.
+        * but no need to be wildly paranoid.
+     * Nathan:
+        * browser support flags and the like, though this is out of scope.
+     * Drawing line between active support and best effort.
+        * also determines what we are pushing web infra to support.
+     * Mostly exists to delineate and document a policy.
+        * then we can debate over a documented policy.
+     * Joel: what's the feedback loop?
+        * we should expect to revisit regularly.
+     * Nathan: will we ever move this to .md?
+        * John: it's currently partially internal
+           * can move to markdown in future.
+     * John:
+        * getting rid of a few things:
+           * before some Chrome Version
+           * before some Safari
+           * before some FF
+           * before IE6
+  * John: use of goog.module for new closure classes
+     * should we force this yet?
+     * Andy:
+        * downsides?
+     * 1) JSTD doesn't work with non-bundled stuff.
+     * Andy: lack of 3rd party test support should block
+     * Closure the library can use goog.module
+        * anything using the goog.module needs appropriate support
+        * JSTD does not have this.
+        * Nathan: who uses jstd.
+           * tactile, docs.
+        * John: want to look at use history of jstd.
+        * Nathan: how hard to migrate?
+           * John: possibly can add support to JSTD.
+              * fixed this in JSTD for bundles, could do for legacy serve individual files.
+           * Tyler: careful to not become de facto owner of JSTD.
+           * John:
+              * unit tests themselves are migratable.
+              * the webdriver tests are harder.
+     * TL;DR Let's work to eliminate JSTD
+  * i18n update.
+     * got an update
+  * ES6
+     * transpiler updates
+  * PR, bug scrubbing status
+  * external testing infra
+     * (sauce labs, …)
+     * need to discuss.
+
+
 Agenda Aug 18:
 
   * general policy on reviews for “corner cases”, old supported browsers
