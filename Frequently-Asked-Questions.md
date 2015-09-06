@@ -4,7 +4,7 @@ _Question not answered here? Ask the [Closure Library discussion list.](https://
 
 
 
-## How does it compare to other !JavaScript libraries and toolkits?
+## How does it compare to other JavaScript libraries and toolkits?
 
 More so than other libraries, the Closure Library is geared towards collaborative development and maintanence of complex JavaScript applications, like the sort you see at Google.  Towards that goal, it emphasizes object-oriented style programming, namespacing, dependency declaration, type checking (in conjunction with the [http://code.google.com/closure/compiler Closure Compiler]), interfaces, and encapsulation.  The library is split into a very broad set of modules and classes.  
 
