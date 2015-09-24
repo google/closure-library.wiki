@@ -1,5 +1,3 @@
-
-
 # goog.module
 
 <code>[goog.module](https://github.com/google/closure-library/blob/master/closure/goog/base.js#L345)</code> is a new way of structuring JavaScript files with a few advantages over the
@@ -35,7 +33,7 @@ return value is the associated namespace.)
   * Module exports are not globals. They are accessed through the module `exports` object.
   * module files are always in [strict mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode).
 
-The design doc for this should be [http://go/goog.module](http://go/goog.module)
+The original proposal is here [here](https://docs.google.com/document/d/1SwVn2ajodVsAauhJoHOyQgr87bMzaK13ke2CpGorbUY/edit?usp=sharing)
 
 Here is a typical `goog.module` for a class:
 
@@ -69,6 +67,60 @@ exports.method1 = function() {};
 exports.method2 = function() {};
 ```
 
+## A Note about Module Identifiers
+
+Module identifiers may not contain “/”, “\” or begin with “.”.  This
+restriction leaves a path open for using relative paths when goog.require’ing a
+dependency.  For example, we might allow  “./foo.js”, which indicate dependency
+on a file “foo.js” in the same directory.  Bundling and roots, and other issues
+makes this a interesting enough to be solved independently from this proposal.
+
+
+## Implementation details
+
+### Why the goog.module declaration?
+
+The `goog.module` call does three things: 
+
+  1. declares that the code within the file is a module and must be loaded
+differently
+  2. ensures that the code is loaded as a module (not as global code)
+  3. provides a unique id for the module independent from the filesystem and
+compatible with the existing dependency management
+
+### Bundling goog.module files with other javascript.
+
+When the code is evaluated, it is wrapped in a function to create the module scope.  For bundling it would
+look like:
+
+```
+goog.loadModule_(function(exports) {
+    “use strict”;
+
+    … module source …
+
+    return exports;
+});
+
+//# sourceUrl . . . source url ...
+```
+
+Note: In practice the code injected for loading the module would all be on the
+first line of the file. To avoid changing line numbers when the code is
+inspected in the browser. When building uncompiled bundles a “sourceUrl” is
+appended to allow supporting browsers to show the original file names, etc.
+
+Note: the sourceUrl is not useful when concatenating files, only for individual
+files as inline script or using strict eval to create module scope.  To preserve the filename in the browsers
+that support SourceUrl we need to use eval when bundling. See below.
+
+In cases where eval hasn’t be prohibited, an alternate form of bundling is
+permitted:
+
+goog.loadModule(“... json-escaped-source … \n//# sourceUrl … source url ...”);
+
+For the debug loader, the source is loaded via synchronous Xhr.
+
 ## Who can use goog.module now
 
 `goog.module` requires special loading. If you use custom bundling logic, it will need to be
@@ -76,6 +128,7 @@ updated to handle `goog.module`. These techniques are already compatible with `g
 
   * Karma test runner
   * Closure Compiler compiled code
+
 
 ## FAQ
 
@@ -174,4 +227,3 @@ testSuite({
   }
 });
 ```
-
