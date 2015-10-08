@@ -146,7 +146,7 @@ goog.require('some.module');
 
 goog.scope(function() {
   var namespace = my.namespace;
-  var module = <strong>goog.module.get('some.module')</strong>;
+  var module = goog.module.get('some.module');
 
   namespace.Foo = function() {
     use(module);
