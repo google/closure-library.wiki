@@ -18,4 +18,9 @@ Auto-generated files include:
 * i18n/ordinalrules.js
 * i18n/listsymbols.js
 * i18n/listsymbolsext.js
+* locale/countries.js
+* locale/defaultlocalenameconstants.js
+* locale/genericfontnamesdata.js
+* locale/nativenameconstants.js
+* locale/scriptToLanguages.js
 
