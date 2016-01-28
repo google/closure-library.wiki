@@ -2,5 +2,5 @@
 
 ## Making a correction
 
-Closure Library's i18n files that contain locale data are auto-generated based on data from [CLDR](http://cldr.unicode.org/). If you see an incorrect symbol, please first check CLDR. If they have the incorrect value, file a bug with them. Otherwise, the correct value will make its way into the library on the next auto-generation.
+Closure Library's i18n files that contain locale data (e.g., currency symbols, date time patterns, etc.) are auto-generated based on data from [CLDR](http://cldr.unicode.org/). If you see an incorrect symbol, please first check CLDR. If they have the incorrect value, file a bug with them. Otherwise, the correct value will make its way into the library on the next auto-generation.
 
