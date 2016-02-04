@@ -1,5 +1,56 @@
 [https://github.com/google/closure-library/wiki/Team-Meeting-notes](https://github.com/google/closure-library/wiki/Team-Meeting-notes)
 
+Agenda Feb 2:
+* External Documentation
+  * Being improved across the board
+  * Exporting internal docs to external GH pages almost ready
+* Closure release process is now complete
+  * Synced with compiler release
+  * Releases found under GH release UI
+  * Release notes are automatically generated from internal API changes
+  * Should benefit many external users
+* ES6
+  * Working on build plumbing - two steps forward, one step back; working through lots of global errors
+  * Polyfills almost ready to go, missed this release but hopefully will release mid-February
+  * Why didn’t we just use some external polyfill library? (external thread asking this) don’t remember the details, but they’re written now. Responded to external closure-library-discuss thread.
+* Clang-format
+  * Whole library is formatted and Travis checks are set up externally
+* Added code mirror editor to compiler web service https://closure-compiler.appspot.com/home will be released soon
+
+(Holidays, limited meetings)
+
+Agenda Dec 8:
+* ES6
+  * Polyfills coming together
+  * Working on language detection
+  * Demo of Closure to ES6 class rewriting working
+
+Agenda Nov 24:
+* ES6
+  * Polyfills out for review
+
+(No other externally relevant discussion)
+
+Agenda Nov 10:
+* MS Edge tests are fixed.
+* Sauce labs contract is completed.
+* clang-format all Closure code internally - few remaining blockers.
+* Talk about formal Closure release process
+  * Tag releases to match compiler
+  * Good for external Alphabet customers
+  * Need release log, similar to what compiler does
+* Closure fork?
+  * Unhappy about goog.provide/require
+  * NPM incompatibility 
+  * Can't "pick things out" of the lib
+  * Other options
+    * Fork and change
+    * We make changes
+* John's response:
+  * things we're concerned/thinking about.
+  * we don't want to go to NPM and then ES6
+  *we don't want apps to have two copies of things.
+
 Agenda Sept 1:
 
   * closure browser support policy
