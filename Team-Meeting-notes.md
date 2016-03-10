@@ -1,5 +1,45 @@
 [https://github.com/google/closure-library/wiki/Team-Meeting-notes](https://github.com/google/closure-library/wiki/Team-Meeting-notes)
 
+Notes March 1, 2016
+* Synchronous ES6 module loading doesn’t work per current spec
+  * key resolution is asynchronous, unfortunately :-(
+  * but still unclear what parts of this spec is going to actually be implemented
+  * browsers are implementing the level 0 spec, which supports simple modules but no late loading, nor bridge            between scripts and modules
+  * pushback when trying to get a synchronous piece into the spec
+  * upshot: likely to end up with a simple System.loader.import but nothing else; important to not be married to the loader spec
+* Modules in new Closure Library
+  * goog.module(‘es:google3/some/path’), goog.require(‘es:./some/path’);
+  * desugar ES6 modules into this, should work w/ debug loader, able to migrate individual files
+  * need to post to closure lists about this
+  * offline: can we make goog.module no-arg?
+* Development server
+  * startup is 10-15 seconds, but loading the initial bundle might also be slow so might not matter
+  * might be able to do these in parallel
+    * A-F is just the skin, so moving away would be easy if we need to
+    * file watcher picks up new files, so that helps
+
+Notes Feb 16, 2016
+* Development server
+  * Slow example from talk (4s for single-file bundle) → talked with team - 2s is build dep detection, 2s is JVM/Compiler (which is doing some redundant parse work to wrap modules, etc) → filed two bugs
+  * Bulk of time is parsing flags, generating options, etc
+  * Don’t want to recommend bundle mode long-term: (1) slow, (2) not suitable for production, (3) not great for debugging
+  * Still working through how to merge test vs dev infrastructure
+  * Want to get test server release coupled with compiler release → no response yet
+* Documentation
+  * Jon is still working on internal docs, will eventually push over wall/scrub
+* External node tools
+  * Needs to pass a bunch of exclusion flags to compile library, replicating our internal config
+  * Considering converting compilation step to a node script, which understands exclusions and various modes
+  * Also want to expose depswriter script as node → should coordinate
+* Open-sourcing JSPB
+  * Their tests have some special handling to test in both CommonJS and Closure - we have a solution with     bootstrap script, but worried about creating a hard dependency on our bootstrap, which isn’t maintained as   actively/closely as it could be
+  * If we break them, they’ll hopefully complain loudly enough
+  * Can we replicate the JSPB CommonJS unit test in our own codebase?
+  * Would this dependency make it harder for us to move away from the bootstrap down the line?
+    * Could be addressed by NPM versioning
+* ES6
+  * Sending out polyfill email today, hopefully
+
 Agenda Feb 2:
 * External Documentation
   * Being improved across the board
