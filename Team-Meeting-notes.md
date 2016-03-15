@@ -1,10 +1,10 @@
 [https://github.com/google/closure-library/wiki/Team-Meeting-notes](https://github.com/google/closure-library/wiki/Team-Meeting-notes)
 
 Agenda March 15, 2016
-* Need to rework ES6 polyfills => Compiler rolled back. Polyfills add to native array prototype. Breaks “for-in” loops.
-  * Decide how to fix this. Add properties and make them non-enumerable? No IE8 support though. We still have IE8 required support.
+* Need to rework ES6 polyfills => Compiler rolled back. Polyfills add to native array prototype and this breaks “for-in” loops.
+  * Can we add properties and make them non-enumerable? The only problem with this is, no IE8 support. We still have IE8 required support. IE8 non-trivial market share.
   * Only discovered issue when tried to enable the polyfill by default in new compiler release.
-  * ES6 TranspilingBundler (i.e., test server and dev server) is broken due to this as well. 
+  * ES6 TranspilingBundler is broken due to this as well. 
 * Putting closure book online & free -> still working out issues. 
 
 Notes March 1, 2016
