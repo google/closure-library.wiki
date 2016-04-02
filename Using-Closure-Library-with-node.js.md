@@ -4,18 +4,7 @@ NOTE: This needs to be updated to discuss goog.module
 
 ## Closure Library on Node.js in 60 seconds
 
-As of July 2013, Closure Library comes with a script loader that makes goog.provide/require work in Node.js. To use it, just use Node.js's require() to load the bootstrap script.
-
-    $ cd path/to/closure-library
-    $ nodejs
-    > require('./closure/goog/bootstrap/nodejs')
-    {}
-    > goog.require
-    [Function]
-    > goog.require('goog.string.linkify')
-    undefined
-    > goog.string.linkify.linkifyPlainText('Hello http://www.world.com')
-    'Hello <a rel="nofollow" target="_blank" href="http://www.world.com">http://www.world.com</a>'
+See https://github.com/google/closure-library#using-with-nodejs for an example
 
 ## Details
 
