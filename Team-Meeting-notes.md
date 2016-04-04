@@ -1,5 +1,10 @@
 [https://github.com/google/closure-library/wiki/Team-Meeting-notes](https://github.com/google/closure-library/wiki/Team-Meeting-notes)
 
+Agenda March 29, 2016
+* Mostly internal planning disucssions
+* Documentation: Making a lot of progress converting devguide to markdown, Converted something like 18 pages, including revision of A11y/I18n docs. Then we can scrub and publish externally.
+* Closure book: having trouble getting rights to make it public. 
+
 Agenda March 15, 2016
 * Need to rework ES6 polyfills => Compiler rolled back. Polyfills add to native array prototype and this breaks “for-in” loops.
   * Can we add properties and make them non-enumerable? The only problem with this is, no IE8 support. We still have IE8 required support. IE8 non-trivial market share.
