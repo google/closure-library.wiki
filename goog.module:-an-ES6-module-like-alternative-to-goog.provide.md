@@ -94,7 +94,7 @@ When the code is evaluated, it is wrapped in a function to create the module sco
 look like:
 
 ```
-goog.loadModule_(function(exports) {
+goog.loadModule(function(exports) {
     “use strict”;
 
     … module source …
