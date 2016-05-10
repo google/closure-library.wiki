@@ -1,5 +1,11 @@
 [https://github.com/google/closure-library/wiki/Team-Meeting-notes](https://github.com/google/closure-library/wiki/Team-Meeting-notes)
 
+Agenda May 10, 2016
+* ES6
+  * Transpiling debug loader still in the works. Hopefully done soon.
+  * still refactoring polyfill runtimes: next step is consolidate tests w/ other runtime tests, then split up the actual libraries
+* Internal discussions
+
 Agenda April 26, 2016
 * Meeting canceled.
 
