@@ -21,4 +21,4 @@ To start, see the [Closure Library Documentation](https://developers.google.com/
 
 You should also [browse the source](https://github.com/google/closure-library/tree/master/closure/goog) -- each file, class, method, and function is documented.
 
-Also, check out the rest of the [Closure Tools](https://developers.google.com/closure/): [Closure Compiler](https://developers.google.com/closure//compiler/) , and [Closure Templates](https://developers.google.com/closure//templates/).
+Also, check out the rest of the [Closure Tools](https://developers.google.com/closure/): [Closure Compiler](https://developers.google.com/closure/compiler/) , and [Closure Templates](https://developers.google.com/closure/templates/).
