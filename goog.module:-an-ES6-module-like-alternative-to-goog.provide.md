@@ -33,7 +33,7 @@ return value is the associated namespace.)
   * Module exports are not globals. They are accessed through the module `exports` object.
   * module files are always in [strict mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode).
 
-The original proposal is here [here](https://docs.google.com/document/d/1SwVn2ajodVsAauhJoHOyQgr87bMzaK13ke2CpGorbUY/edit?usp=sharing)
+The original proposal is[here](https://docs.google.com/document/d/1SwVn2ajodVsAauhJoHOyQgr87bMzaK13ke2CpGorbUY/edit?usp=sharing)
 
 Here is a typical `goog.module` for a class:
 
