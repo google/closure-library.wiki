@@ -197,12 +197,6 @@ You can work around this by disabling using the `goog.SEAL_MODULE_EXPORTS` defin
 Common logic for building bundles with `goog.module` can be found here:
 https://github.com/google/closure-compiler/blob/master/src/com/google/javascript/jscomp/deps/ClosureBundler.java 
 
-## Same limitations as goog.scope
-
-Currently, goog.module is rewritten by the Closure Compiler as a goog.scope.  We expect the compiler at
-some point to include first class support for goog.module.  File bugs if this
-causes you problems.
-
 ## Closure Debug loader uses synchronous XHR
 
 Bundling is preferred.
