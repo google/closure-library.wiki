@@ -1,5 +1,3 @@
-# goog.module
-
 <code>[goog.module](https://github.com/google/closure-library/blob/master/closure/goog/base.js#L345)</code> is a new way of structuring JavaScript files with a few advantages over the
 traditional `goog.provide` and `goog.require` structure. Basic example:
 
