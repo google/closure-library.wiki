@@ -1,6 +1,4 @@
-#Resources for Closure Library
-
-##Documentation
+## Documentation
 
 Documentation of the library exists on this wiki, on the [http://code.google.com/closure/library code.google.com site], in the [http://docs.closure-library.googlecode.com/git/index.html generated documentation].
 
@@ -14,7 +12,7 @@ Closure Cheet Sheet: http://www.closurecheatsheet.com/
 
 Closure Please http://closureplease.com/
 
-##Tools
+## Tools
 
 Closure Library is closely tied to [http://code.google.com/closure/compiler Closure Compiler], which, in addition to "minifying javascript", provides type checking, dead code removal, and more.
 
@@ -26,16 +24,16 @@ Closure Library is closely tied to [http://code.google.com/closure/compiler Clos
 
 [http://code.google.com/p/closure-library-css-util/ closure-library-css-util] is a CSS minification tool compatible with goog.setCssNameMapping(..., 'BY_WHOLE').
 
-##BrowserChannel Servers
+## BrowserChannel Servers
 
 [https://github.com/dturnbull/browserchannel github.com/dturnbull/browserchannel] is a complete Ruby implementation.
 
 [http://code.google.com/p/libevent-browserchannel-server/ libevent-browserchannel-server] is a C++ server implementation.
 
-##Non-!BrowserChannel Comet
+## Non-!BrowserChannel Comet
 
 [http://ludios.org/minerva/ Minerva] is a work in progress Comet server and client; the server uses Python+Twisted.  It features the same robustness as !BrowserChannel.
 
-##Discussion Group
+## Discussion Group
 
 There is a [discussion list](https://groups.google.com/group/closure-library-discuss) where library authors and users can help answer questions.
