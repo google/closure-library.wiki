@@ -1,6 +1,4 @@
-# How to use Closure Library with Node.js
-
-NOTE: This needs to be updated to discuss goog.module
+**NOTE: This needs to be updated to discuss goog.module**
 
 ## Closure Library on Node.js in 60 seconds
 
