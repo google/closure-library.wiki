@@ -14,7 +14,7 @@ Closure Please http://closureplease.com/
 
 ## Tools
 
-Closure Library is closely tied to [Closure Compiler](http://code.google.com/closure/compiler), which, in addition to "minifying javascript", provides type checking, dead code removal, and more.
+Closure Library is closely tied to [Closure Compiler](https://github.com/google/closure-compiler), which, in addition to "minifying javascript", provides type checking, dead code removal, and more.
 
 [plovr](http://plovr.com/) is a Java build tool that dynamically recompiles !JavaScript and Closure Template code.
 
