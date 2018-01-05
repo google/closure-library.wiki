@@ -15,7 +15,7 @@ The Closure Library modules include:
   * rich-text editing
   * a whole lot more
 
-##Cool! Where do I start?
+## Cool! Where do I start?
 
 To start, see the [Closure Library Documentation](https://developers.google.com/closure/library/docs/overview) , check the [[Frequently Asked Questions]], and look through the [[Resources for Closure Library]].
 
