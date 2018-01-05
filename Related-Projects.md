@@ -6,17 +6,17 @@ Closure Library is the core library used for many Google Projects, and is intend
 
 We only link to these examples on an as-is basis and cannot vouch for the quality or stability of the code, but would like to encourage Closure-Library-style coding outside Closure Library.
 
-##Community
+## Community
 
-Community-run Closure resource site [Closure Please] (http://closureplease.com/)
+Community-run Closure resource site [Closure Please](http://closureplease.com/)
 
-##Contribute
+## Contribute
 
 Please contact [closure-library-discuss](https://groups.google.com/group/closure-library-discuss) if you'd like to share your code.
 
 Please follow Closure Library style and use a unique namespace (not `goog.*`) so that others might use your code without conflict.
 
-##Tools
+## Tools
 
   * [Closure Tools](https://developers.google.com/closure/)  Other pojects (such as the compiler) commonly used with Closure LIbrary
   * [plovr](http://plovr.com) is a build tool that dynamically recompiles JavaScript and Closure Template code.
@@ -24,7 +24,7 @@ Please follow Closure Library style and use a unique namespace (not `goog.*`) so
   * Closure Library wrapper for node.js https://github.com/lm1/node-closure
 
 
-##Libraries Code
+## Libraries Code
 
  * [Pleft JS Library](http://code.google.com/p/pleft-js-library/) Closure Library plugins by the [Pleft](http://www.pleft.com/) project.  Offered under an MIT license.
  * [Patching Google Closure Dragger to work with iPad/iPhone/iPod](http://codeshal.tumblr.com/post/508452759/patching-google-closure-dragger-to-work-with)
