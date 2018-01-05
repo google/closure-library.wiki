@@ -1,7 +1,7 @@
 # goog.module
 
 <code>[goog.module](https://github.com/google/closure-library/blob/master/closure/goog/base.js#L345)</code> is a new way of structuring JavaScript files with a few advantages over the
-traditional goog.provide/goog.require structure. Basic example:
+traditional `goog.provide` and `goog.require` structure. Basic example:
 
 before:
 
@@ -14,7 +14,7 @@ goog.require(‘baz.Quux’);
 foo.Bar = function() { /* … */ };
 ```
 
-after
+after:
 
 ```javascript
 goog.module(‘foo’);
@@ -33,10 +33,9 @@ return value is the associated namespace.)
   * Module exports are not globals. They are accessed through the module `exports` object.
   * module files are always in [strict mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode).
 
-The original proposal is[here](https://docs.google.com/document/d/1SwVn2ajodVsAauhJoHOyQgr87bMzaK13ke2CpGorbUY/edit?usp=sharing)
+The original proposal is [here](https://docs.google.com/document/d/1SwVn2ajodVsAauhJoHOyQgr87bMzaK13ke2CpGorbUY/edit?usp=sharing)
 
 Here is a typical `goog.module` for a class:
-
 
 ```javascript
 goog.module('some.module.identifier');
@@ -52,8 +51,8 @@ exports = goog.defineClass(SomeClass, {
   }
 });
 ```
-Here is a typical goog.module for a namespace:
 
+Here is a typical `goog.module` for a namespace:
 
 ```javascript
 goog.module('some.module.identifier');
@@ -107,7 +106,6 @@ exports.value = 5;
 
 class Foo {}
 exports.Foo = Foo;
-
 ```
 
 The other way is to assign a struct of predefined symbols to `exports`, with a style
@@ -173,13 +171,16 @@ inspected in the browser. When building uncompiled bundles a “sourceUrl” is
 appended to allow supporting browsers to show the original file names, etc.
 
 Note: the sourceUrl is not useful when concatenating files, only for individual
-files as inline script or using strict eval to create module scope.  To preserve the filename in the browsers
+files as inline script or using strict eval to create module scope.  To 
+preserve the filename in the browsers
 that support SourceUrl we need to use eval when bundling. See below.
 
 In cases where eval hasn’t be prohibited, an alternate form of bundling is
 permitted:
 
+```
 goog.loadModule(“... json-escaped-source … \n//# sourceUrl … source url ...”);
+```
 
 For the debug loader, the source is loaded via synchronous Xhr.
 
@@ -191,7 +192,6 @@ updated to handle `goog.module`. These techniques are already compatible with `g
   * Karma test runner
   * Closure Compiler compiled code
 
-
 ## FAQ
 
 ### How do I use a goog.module from a traditional Closure file?
@@ -199,7 +199,6 @@ updated to handle `goog.module`. These techniques are already compatible with `g
 From within a goog.module, another goog.module’s exports are returned by the
 goog.require for that module.  However, this isn’t the case from a traditional
 file.  Here is an example of how to access the file:
-
 
 ```
 goog.provide('my.namespace.Foo');
@@ -217,18 +216,18 @@ goog.scope(function() {
 
 ```
 
-To migrate code it is possible to use `goog.module.declareLegacyNamespace` to allow the use of a goog.module in place of a traditional file without
+To migrate code it is possible to use `goog.module.declareLegacyNamespace` to allow 
+the use of a goog.module in place of a traditional file without
 migrating them all in advance.
 
 ## How do I write a unit test for a goog.module?
 
 Traditionally, jsunit test files declared global functions using top level
 declarations, however a goog.module (like other module systems) top level declaration 
-are hidden (the test runner will complain if it doesn’t see any test methods, so failing to
-export the tests shouldn't go unnoticed).
+are hidden (the test runner will complain if it doesn’t see any test methods, so failing
+to export the tests shouldn't go unnoticed).
 
 A closure style unit test would look like this:
-
 
 ```
 goog.module('goog.baseModuleTest');
@@ -242,7 +241,8 @@ testSuite({
 });
 ```
 
-`goog.setTestOnly()` isn’t required but is good practice.  This pattern will work for ES6 modules as well.
+`goog.setTestOnly()` isn’t required but is good practice.  This pattern will work 
+for ES6 modules as well.
 
 # Known Issues
 
@@ -263,13 +263,11 @@ https://github.com/google/closure-compiler/blob/master/src/com/google/javascript
 
 Bundling is preferred.
 
-
 ## Writing async tests
 
 AsyncTestCase doesn't work well with goog.module and in fact it is no longer
 needed. Instead regular test can return a promise which should be resolved once
 test is finished. Example:
-
 
 ```
 var Promise = goog.require('goog.Promise');
