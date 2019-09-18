@@ -1,5 +1,7 @@
-<code>[goog.module](https://github.com/google/closure-library/blob/master/closure/goog/base.js#L345)</code> is a new way of structuring JavaScript files with a few advantages over the
-traditional `goog.provide` and `goog.require` structure. Basic example:
+# goog.module
+
+[`goog.module`](https://github.com/google/closure-library/blob/master/closure/goog/base.js#L345) is a module system for JavaScript tied to Closure Compiler and Closure Library. It was originally introduced to replace the  
+traditional `goog.provide` and `goog.require` structure while behaving similarly to ES modules. Basic example:
 
 before:
 
@@ -123,15 +125,67 @@ in ES6 module exports.
 
 #### Destructuring imports
 
-One advantage to using named exports is that they can be imported using
-destructuring imports to bring in the names of interest as unqualified names
-in the importing module, such as:
+Named exports can be imported using destructuring to bring in the names of interest as unqualified names in the importing module, such as:
 ```javascript
 goog.module('x.y.z');
 
 const {value} = goog.require('d.e.f');
 
 alert(value);
+```
+
+A common point of confusion when using destructuring requires is when an assignment like `exports = {...}` does or does not named exports. In the following case, the module `m` cannot be imported with destructuring:
+``` js
+goog.module('m');
+exports = {NAME: 'Foo Bar'};
+```
+``` js
+goog.module('n');
+const {NAME} = goog.require('m');
+```
+The compiler reports:
+```
+input1:2: ERROR - [JSC_DOES_NOT_HAVE_EXPORT] Requested module does not have an export "NAME".
+const {NAME} = goog.require('m');
+^
+```
+Why can't you destructure `NAME`, given that `m` includes `exports = {NAME: 'Foo Bar'};`? In short: it's because `'Foo Bar`' is a string, not a name.
+
+In order to make goog.module exports more closely align with ES module exports, the compiler considers assigning an object literal to `exports` to create 'named exports' if and only if all the values in the object literal are names. In order to export arbitrary expressions, use one of the following patterns:
+
+``` js
+goog.module('m');
+const NAME = 'FOO BAR';
+exports = {NAME};
+```
+or
+``` js
+goog.module('m');
+exports.NAME = 'FOO BAR';
+```
+
+#### Non-destructuring imports
+
+Any goog.module can be required without using destructuring, regardless of whether the module has named exports or default exports. For example, all of the following modules can be imported as a name:
+
+``` js
+goog.module('empty');
+```
+``` js
+goog.module('default.export.of.Klass');
+exports = class Klass {};
+```
+``` js
+goog.module('multiple.exports.of.names');
+exports.foo = 'foo';
+exports.bar = 'bar';
+```
+``` js
+goog.module('client');
+const empty = goog.require('empty');  // {}
+const Klass = goog.require('default.export.of.Klass'); // class Klass {}
+const names = goog.require('multiple.exports.of.names'); // {foo: 'foo', bar: 'bar'}
+alert(empty, new Klass(), names.foo + names.bar);
 ```
 
 ## Implementation details
