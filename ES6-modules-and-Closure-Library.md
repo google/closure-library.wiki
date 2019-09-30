@@ -47,7 +47,7 @@ goog.addDependency('../../entry.js', ['entry-point'], ['../../es6.js'], {'lang':
 
 ```
 <script src="closure/goog/base.js"></script>
-<script src="mydeps.js></script>
+<script src="mydeps.js"></script>
 <script>
   goog.bootstrap(['entry-point'], () => console.log('Program loaded!'));
 </script>
