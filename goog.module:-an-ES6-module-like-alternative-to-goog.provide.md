@@ -5,7 +5,7 @@
 Basic example:
 
 ```javascript
-goog.module('foo’);
+goog.module('foo');
 
 const Quux = goog.require('baz.Quux');
 
