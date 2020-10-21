@@ -37,7 +37,7 @@ class MyClass extends SomeClass {
   }
 }
 
-exports = MyClass;
+exports = {MyClass};
 ```
 
 Here is a typical `goog.module` for a namespace:
@@ -97,14 +97,16 @@ or named exports.
 ### Default exports
 
 In goog.module, a default export can be created by assigning directly to the
-export of a module, and is the most common export style:
+export of a module, and is the most common export style. 
 ```javascript
 goog.module('a.b.c.Foo');
 
 class Foo {}
 
-exports = Foo;
+exports = Foo; 
 ```
+
+Default exports don't translate easily to ES module semantics. Hence, do not use default exports; use named exports instead. 
 
 ### Named exports
 
