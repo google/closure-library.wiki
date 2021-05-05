@@ -8,3 +8,25 @@ We are planning to deprecate and remove the Python helper scripts `closure/bin/*
 For anyone who is using any of these files, please move to the suggested alternatives as soon as possible. If you find that your usage is not covered by the suggested alternatives, please let us know by filing a GitHub issue.
 
 We will keep this GitHub Wiki article up-to-date with details on migration as they come up.
+
+# `closurebuilder.py`
+
+When `--output_mode=compiled`, `closurebuilder.py` calls through to the Closure Compiler, logging the exact command line. Generally speaking, you can use this logged command in place of the `closurebuilder.py` call.
+
+Examples:
+* https://github.com/google/libphonenumber/pull/2605
+
+# `depswriter.py`
+
+This table shows mappings between arguments to the old and new commands.
+
+| `$(CLOSURE_LIBRARY)/bin/build/depswriter.py` | `$(npm bin)/closure-make-deps \`<br>`  --closure-path="node_modules/google-closure-library/closure/goog" \`<br>`  --file="node_modules/google-closure-library/closure/goog/deps.js"` |
+|:-|:-|
+| `--output_file="x"` | closure-make-deps outputs to stdout; pipe stdout to `x`. |
+| `--root="x"` | `--root="x"` |
+| `--root_with_prefix="x y"` | `--root="x"`<br>root_with_prefix is commonly used to compute a path relative to Closure; this is done automatically by closure-make-deps. |
+| `--path_with_depspath` | TODO |
+
+Examples:
+* https://github.com/firebase/firebaseui-web/pull/839
+* https://github.com/firebase/firebase-js-sdk/pull/4849
