@@ -11,7 +11,18 @@ We will keep this GitHub Wiki article up-to-date with details on migration as th
 
 # `closurebuilder.py`
 
-When `--output_mode=compiled`, `closurebuilder.py` calls through to the Closure Compiler, logging the exact command line. Generally speaking, you can use this logged command in place of the `closurebuilder.py` call.
+This table shows mappings between arguments to the old and new commands.
+
+| `$(CLOSURE_LIBRARY)/bin/build/closurebuilder.py -c ${closure-compiler.jar}` | `java --jar ${closure-compiler.jar}` (direct invocation) |
+|:-|:-|
+| `-i/--input="x"` | `--entry_point="x"` or `--js="x"` |
+| `-n/--namespace="x"` | `--entry_point="goog:x"`(?) |
+| `--root="x"` | `--entry_point="x"` or `--js="x"` |
+| `-e/--exclude="x"` | `--js="!x"` |
+| `-o/--output_mode="x"` | If `x` = `"compiled"`, no extra flag is needed. Otherwise, unknown (TODO) |
+| `-f/--compiler_flags="x"` | Pass `x` directly to `closure-compiler.jar` invocation. |
+| `-j/--jvm_flags="x"` | Pass `x` directly to `java` command. |
+| `--output_file="x"` | `--js_output_file="x"` |
 
 Examples:
 * https://github.com/google/libphonenumber/pull/2605
