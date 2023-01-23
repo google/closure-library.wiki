@@ -12,6 +12,10 @@ const Quux = goog.require('baz.Quux');
 exports.Bar = function() { /* … */ };
 ```
 
+**IMPORTANT:**
+   The compiler expects to see declarations for the `goog.*` methods in its input files.
+   **You should make sure to include the `closure/goog/base.js` file from the `closure-library` repository among the `--js` inputs to the compiler.**
+ 
 `goog.module`s are similar to CommonJS or ES6 modules. Main features:
 
   * Inside a goog.module file, goog.require has a return value: it returns the `exports` object of the required module.  (If you goog.require a non-module file, the return value is the associated namespace.)
